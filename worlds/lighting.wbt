@@ -1,0 +1,155 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/WoodenBox.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/OldSteel.proto"
+
+WorldInfo {
+  basicTimeStep 16
+}
+Viewpoint {
+  orientation 0.17685463228979706 0.07087329865874878 -0.9816819314701013 2.3919648984151376
+  position 9.294815106623169 13.371428817705205 7.171980371244047
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+Floor {
+}
+E-puck {
+  translation 0.922826 0.530277 -2.75335e-14
+  controller "epuk_go_forward"
+}
+WoodenBox {
+  translation 2.05338 -1.35494 0.1
+  size 0.2 0.2 0.2
+}
+WoodenBox {
+  translation -1.20101 -1.10751 0.1
+  name "wooden box(2)"
+  size 0.2 0.2 0.2
+}
+WoodenBox {
+  translation -1.02418 1.27238 0.1
+  name "wooden box(1)"
+  size 0.2 0.2 0.2
+}
+Solid {
+  translation 0.971985 2.22363 1
+  children [
+    DEF BALL_SHAPE Shape {
+      appearance PBRAppearance {
+        roughness 1
+        metalness 0
+      }
+      geometry DEF BALL_GEOM|ETRY Sphere {
+        radius 0.5
+        subdivision 2
+      }
+    }
+  ]
+  name "Ball 1"
+  boundingObject USE BALL_GEOM|ETRY
+  physics Physics {
+    mass 8
+  }
+}
+Solid {
+  translation 0 0 1
+  children [
+    USE BALL_SHAPE
+  ]
+  name "Ball 2"
+  boundingObject USE BALL_SHAPE
+  physics Physics {
+    mass 2
+  }
+}
+Solid {
+  translation 0 -5.03 0
+  children [
+    DEF WALL_SHAPE Shape {
+      appearance PBRAppearance {
+        baseColor 0 0 1
+        roughness 0.5
+        metalness 0
+      }
+      geometry Box {
+        size 10 0.1 0.3
+      }
+    }
+  ]
+  name "Wall 1"
+  boundingObject USE WALL_SHAPE
+}
+Solid {
+  translation 0 5 0
+  children [
+    USE WALL_SHAPE
+  ]
+  name "Wall 2"
+  boundingObject USE WALL_SHAPE
+}
+Solid {
+  translation 5 0 0
+  rotation 0 0 1 1.5708
+  children [
+    USE WALL_SHAPE
+  ]
+  name "Wall 3"
+  boundingObject USE WALL_SHAPE
+}
+Solid {
+  translation -5 0 0
+  rotation 0 0 1 1.5708
+  children [
+    USE WALL_SHAPE
+  ]
+  name "Wall 4"
+  boundingObject USE WALL_SHAPE
+}
+Solid {
+  translation -3.28 0.0500024 1
+  rotation 0 0 1 1.5708
+  children [
+    Shape {
+      appearance OldSteel {
+      }
+      geometry DEF BOX_GEOMETRY Box {
+        size 0.5 0.5 0.5
+      }
+    }
+  ]
+  name "OldSteelWall"
+  boundingObject USE BOX_GEOMETRY
+  physics Physics {
+    mass 10
+  }
+}
+Solid {
+  translation -3.19 1.57 1.79
+  rotation 0 0 1 1.5708
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url [
+            "red_brick_wall.jpg"
+          ]
+        }
+        roughness 0.5
+        metalness 0.1
+      }
+      geometry USE BOX_GEOMETRY
+    }
+  ]
+  name "CustomTexturedWall"
+  boundingObject USE BOX_GEOMETRY
+  physics Physics {
+    mass 3
+  }
+}
