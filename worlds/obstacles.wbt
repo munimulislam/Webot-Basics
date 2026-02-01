@@ -1,0 +1,112 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/WoodenBox.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+
+WorldInfo {
+  basicTimeStep 16
+}
+Viewpoint {
+  orientation -0.2509813334026644 -0.7623302429822992 0.5965408375945179 5.274599508619792
+  position -11.911703713836586 10.05251836761909 15.71428569950739
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+Floor {
+}
+E-puck {
+  translation 0.922826 0.530277 -2.75335e-14
+  controller "epuk_go_forward"
+}
+WoodenBox {
+  translation 2.05338 -1.35494 0.1
+  size 0.2 0.2 0.2
+}
+WoodenBox {
+  translation -1.20101 -1.10751 0.1
+  name "wooden box(2)"
+  size 0.2 0.2 0.2
+}
+WoodenBox {
+  translation -1.02418 1.27238 0.1
+  name "wooden box(1)"
+  size 0.2 0.2 0.2
+}
+Solid {
+  translation 0.971985 2.22363 1
+  children [
+    DEF BALL_SHAPE Shape {
+      appearance PBRAppearance {
+        roughness 1
+        metalness 0
+      }
+      geometry DEF BALL_GEOM|ETRY Sphere {
+        radius 0.5
+        subdivision 2
+      }
+    }
+  ]
+  name "Ball 1"
+  boundingObject USE BALL_GEOM|ETRY
+  physics Physics {
+    mass 8
+  }
+}
+Solid {
+  translation 0 0 1
+  children [
+    USE BALL_SHAPE
+  ]
+  name "Ball 2"
+  boundingObject USE BALL_SHAPE
+  physics Physics {
+    mass 2
+  }
+}
+Solid {
+  translation 0 -5.03 0
+  children [
+    DEF WALL_SHAPE Shape {
+      appearance PBRAppearance {
+        roughness 1
+        metalness 0.5
+      }
+      geometry Box {
+        size 10 0.1 0.3
+      }
+    }
+  ]
+  name "Wall 1"
+  boundingObject USE WALL_SHAPE
+}
+Solid {
+  translation 0 5 0
+  children [
+    USE WALL_SHAPE
+  ]
+  name "Wall 2"
+  boundingObject USE WALL_SHAPE
+}
+Solid {
+  translation 5 0 0
+  rotation 0 0 1 1.5708
+  children [
+    USE WALL_SHAPE
+  ]
+  name "Wall 3"
+  boundingObject USE WALL_SHAPE
+}
+Solid {
+  translation -5 0 0
+  rotation 0 0 1 1.5708
+  children [
+    USE WALL_SHAPE
+  ]
+  name "Wall 4"
+  boundingObject USE WALL_SHAPE
+}
